@@ -1,0 +1,102 @@
+{
+  "boxes": {
+    "B1": {
+      "short": "7",
+      "load": [
+        "A",
+        "B"
+      ],
+      "boot": 1
+    },
+    "B2": {
+      "short": "7",
+      "load": [
+        "C"
+      ],
+      "boot": 2
+    }
+  },
+  "cards": {
+    "A": {
+      "lot": "X"
+    },
+    "B": {
+      "lot": "Y"
+    },
+    "C": {
+      "lot": "Z"
+    }
+  },
+  "slots": {
+    "west": 1,
+    "east": 2
+  },
+  "events": [
+    [
+      "sealed",
+      "B1",
+      1
+    ],
+    [
+      "seen",
+      "7",
+      1,
+      2
+    ],
+    [
+      "removed",
+      "B1",
+      "A",
+      3
+    ],
+    [
+      "taken",
+      "A",
+      "u1",
+      4
+    ],
+    [
+      "sealed",
+      "B2",
+      2,
+      5
+    ],
+    [
+      "recall",
+      "X",
+      6
+    ],
+    [
+      "loan",
+      "B",
+      "u2",
+      6
+    ],
+    [
+      "seen",
+      "7",
+      1,
+      2
+    ],
+    [
+      "return",
+      "A",
+      "u1",
+      8
+    ]
+  ],
+  "control": {
+    "lateRemoval": [
+      "removed",
+      "B1",
+      "B",
+      5
+    ],
+    "unidentified": [
+      "seen",
+      "7",
+      null,
+      6
+    ]
+  }
+}
