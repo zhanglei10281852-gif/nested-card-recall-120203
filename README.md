@@ -22,4 +22,14 @@ npm test
 
 ## 现场接口
 
-参见 [现场模拟器接口](field-link.md)。两台设备各用独立的状态文件，各自的上报资料及沿用的下游单据字段位于 `inputs/`。`npm test` 包含模拟器回环测试。
+参见 [现场模拟器接口](field-link.md)。两台设备各用独立的状态文件，各自的上报资料及沿用的下游单据字段位于 `inputs/`。`npm test` 包含模拟器回环测试，以及台账领域、HTTP 工作台与 canonical 端到端演练测试。
+
+## 台账工作台
+
+`ledger.mjs` 是 Node.js 22 零依赖台账核心，把两台读头来件落成实际拆分、借取、暂存、认领、归还、部分结清、批次停用/取回与重新发借；完整规则、HTTP API 与库用法见 [LEDGER.md](LEDGER.md)。
+
+```sh
+npm run demo   # 自动启动南库旧读头与北库暂存柜模拟器，跑完含重启/重放的完整剧情（56 项不变量）
+npm start      # node server.mjs，启动柜台页面与 API（--south/--north 或页面接入设备）
+node ledger.mjs status
+```

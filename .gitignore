@@ -10,3 +10,10 @@ coverage/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# 台账运行时状态与演练产物
+ledger-state.json
+ledger-state.json.writing
+*.ledger-state.json
+.ledger-demo/
+scenario-report.json

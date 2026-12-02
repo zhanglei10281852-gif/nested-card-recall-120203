@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纸卡台账工作台 · 拆盒追溯与批次撤回</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🗂️</span>
+    <div>
+      <h1>纸卡层级台账</h1>
+      <p>南库旧读头 <code>south-boxes</code> · 北库交件柜与单格暂存 <code>north-returns</code></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="clock" class="clock">营业分钟 —</span>
+  </div>
+</header>
+
+<div id="toast" class="toast hidden"></div>
+
+<main class="grid">
+  <section class="card span-2">
+    <h2>现场设备</h2>
+    <form id="attachForm" class="form-row">
+      <select name="name">
+        <option value="south">south 南库旧读头</option>
+        <option value="north">north 北库暂存柜</option>
+      </select>
+      <input name="url" placeholder="设备回环地址，如 http://127.0.0.1:32777" required>
+      <button class="btn" type="submit">接入设备</button>
+      <button id="syncBtn" class="btn primary" type="button">立即同步两台读头</button>
+      <span id="syncMsg" class="muted"></span>
+    </form>
+    <div id="devices" class="devices"></div>
+  </section>
+
+  <section class="card">
+    <h2>批次停用（撤回通知）</h2>
+    <form id="recallForm" class="form-row">
+      <input name="lot" placeholder="批次号，如 X" required>
+      <input name="source" placeholder="来源，如 quality-desk" value="counter">
+      <input name="minute" type="number" placeholder="营业分钟">
+      <button class="btn danger" type="submit">发出停用</button>
+    </form>
+    <div id="notices"></div>
+    <h3>取回请求</h3>
+    <div class="row-actions"><button id="dispatchBtn" class="btn">派发待发设备命令</button></div>
+    <div id="retrievals"></div>
+  </section>
+
+  <section class="card">
+    <h2>单格暂存位 <span id="slotBadge" class="badge"></span></h2>
+    <form id="intakeForm" class="form-grid">
+      <input name="id" placeholder="收件号（留空自动 return-n）">
+      <input name="short" placeholder="卡面短码，如 c7" required>
+      <input name="boxShort" placeholder="盒外标，如 K / J">
+      <input name="paper" placeholder="纸单/凭条号，如 paper-L1">
+      <input name="minute" type="number" placeholder="分钟">
+      <button class="btn primary" type="submit">接卡入格并开收件条</button>
+    </form>
+    <div id="intakes"></div>
+  </section>
+
+  <section class="card span-2">
+    <h2>借单与归还</h2>
+    <form id="lookupForm" class="form-row">
+      <input name="q" placeholder="原单号 L1 / 订单号 / 纸单号 paper-L1 / 短码 c8（可带 &amp;borrower=）">
+      <button class="btn" type="submit">原字段查询</button>
+      <button type="button" class="btn ghost" id="clearLookup">返回全量</button>
+    </form>
+    <div id="lookupResult"></div>
+    <div id="loans"></div>
+  </section>
+
+  <section class="card">
+    <h2>卡片归属与可借状态</h2>
+    <div id="cards"></div>
+  </section>
+
+  <section class="card">
+    <h2>凭条（下游归还凭条契约）</h2>
+    <div class="row-actions"><button id="readbackBtn" class="btn">刷新 consumer 读回</button></div>
+    <div id="receipts"></div>
+  </section>
+
+  <section class="card span-2">
+    <h2>读头来件事件流（幂等入账）</h2>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  规则：标签短码会回用，归属按盒实例在位区间 + 借单/插入记录 + 纸单证据推断；
+  撤回可能范围的卡只收回不发借；暂存卡归单匹配后才结清原借还义务。
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
