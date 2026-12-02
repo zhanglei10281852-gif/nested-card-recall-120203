@@ -15,6 +15,22 @@
         10,
         80
       ]
+    },
+    "legacy-short-J": {
+      "short": "J",
+      "slot": "east",
+      "valid": [
+        0,
+        11
+      ]
+    },
+    "new-short-J": {
+      "short": "J",
+      "slot": "west",
+      "valid": [
+        11,
+        80
+      ]
     }
   },
   "cards": {
@@ -140,6 +156,11 @@
     "secondReturnCandidates": [
       "L3",
       "L4"
-    ]
+    ],
+    "lateIdentityProof": {
+      "return": "return-2",
+      "order": "L3",
+      "at": 22
+    }
   }
 }
