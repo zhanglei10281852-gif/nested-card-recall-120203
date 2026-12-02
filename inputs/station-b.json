@@ -1,0 +1,63 @@
+{
+  "source": "north-returns",
+  "role": "交件柜与单格暂存",
+  "wire": "lines",
+  "commands": [
+    "hold",
+    "receive",
+    "release"
+  ],
+  "reports": {
+    "front": {
+      "minute": 16,
+      "kind": "returnPresented",
+      "payload": {
+        "short": "c7",
+        "boxShort": "K",
+        "at": "north",
+        "paper": "paper-L1"
+      }
+    },
+    "r-16": {
+      "minute": 16,
+      "kind": "temporaryAcceptance",
+      "payload": {
+        "temporary": "return-1",
+        "short": "c7",
+        "proof": "held16"
+      },
+      "verb": "hold",
+      "subject": "return-1"
+    },
+    "dock2": {
+      "minute": 17,
+      "kind": "returnPresented",
+      "payload": {
+        "short": "c8",
+        "boxShort": "J",
+        "at": "north"
+      }
+    },
+    "complete-1": {
+      "minute": 19,
+      "kind": "receivedForLoan",
+      "payload": {
+        "loan": "L1",
+        "card": "A",
+        "proof": "receipt-L1"
+      },
+      "verb": "receive",
+      "subject": "L1"
+    },
+    "clear-1": {
+      "minute": 25,
+      "kind": "temporaryReleased",
+      "payload": {
+        "temporary": "return-1",
+        "proof": "exit25"
+      },
+      "verb": "release",
+      "subject": "return-1"
+    }
+  }
+}

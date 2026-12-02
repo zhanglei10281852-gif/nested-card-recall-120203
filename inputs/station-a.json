@@ -1,0 +1,39 @@
+{
+  "source": "south-boxes",
+  "role": "批次追踪及装盒站",
+  "wire": "object",
+  "commands": [
+    "split"
+  ],
+  "reports": {
+    "withdraw": {
+      "minute": 15,
+      "kind": "lotRecall",
+      "payload": {
+        "lot": "X",
+        "source": "quality-desk"
+      }
+    },
+    "r-16": {
+      "minute": 22,
+      "kind": "removedFromBox",
+      "payload": {
+        "card": "A",
+        "container": "E1",
+        "slot": "red",
+        "lot": "X"
+      },
+      "verb": "split",
+      "subject": "A"
+    },
+    "c8-paper": {
+      "minute": 22,
+      "kind": "loanIdentity",
+      "payload": {
+        "loan": "L3",
+        "card": "C",
+        "borrower": "Jia"
+      }
+    }
+  }
+}

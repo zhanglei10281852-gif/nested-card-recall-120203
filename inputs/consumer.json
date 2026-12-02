@@ -1,0 +1,16 @@
+{
+  "consumer": "借用柜台归还凭条",
+  "readback": [
+    "loan",
+    "borrower",
+    "short",
+    "receipt"
+  ],
+  "prior": {
+    "loan": "L1",
+    "borrower": "W",
+    "short": "c7",
+    "receipt": "paper-L1"
+  },
+  "contract": "原借单查询要接受原字段。尚无法归单的暂存凭条用独立收件号，归单后可从两个入口定位同一次实物归还。"
+}
