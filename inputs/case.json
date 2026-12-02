@@ -1,102 +1,145 @@
 {
   "boxes": {
-    "B1": {
-      "short": "7",
-      "load": [
-        "A",
-        "B"
-      ],
-      "boot": 1
+    "E1": {
+      "short": "K",
+      "slot": "red",
+      "valid": [
+        0,
+        10
+      ]
     },
-    "B2": {
-      "short": "7",
-      "load": [
-        "C"
-      ],
-      "boot": 2
+    "E2": {
+      "short": "K",
+      "slot": "left",
+      "valid": [
+        10,
+        80
+      ]
     }
   },
   "cards": {
     "A": {
-      "lot": "X"
+      "short": "c7",
+      "candidateLots": [
+        "X",
+        "Y"
+      ]
     },
     "B": {
-      "lot": "Y"
+      "short": "c7",
+      "candidateLots": [
+        "Y"
+      ]
     },
     "C": {
-      "lot": "Z"
+      "short": "c8",
+      "candidateLots": [
+        "Z"
+      ]
+    },
+    "D": {
+      "short": "c8",
+      "candidateLots": [
+        "X",
+        "Z"
+      ]
     }
   },
-  "slots": {
-    "west": 1,
-    "east": 2
+  "loans": {
+    "L1": {
+      "box": "E1",
+      "card": "A",
+      "holder": "W"
+    },
+    "L2": {
+      "box": "E2",
+      "card": "B",
+      "holder": "V"
+    },
+    "L3": {
+      "box": "legacy-short-J",
+      "card": "C",
+      "holder": "Jia",
+      "receiptUnavailableUntil": 22
+    },
+    "L4": {
+      "box": "new-short-J",
+      "card": "D",
+      "holder": "Yi",
+      "receiptUnavailableUntil": 22
+    }
+  },
+  "buffer": {
+    "at": "north",
+    "capacity": 1
   },
   "events": [
     [
-      "sealed",
-      "B1",
-      1
-    ],
-    [
-      "seen",
-      "7",
-      1,
-      2
-    ],
-    [
-      "removed",
-      "B1",
-      "A",
-      3
-    ],
-    [
-      "taken",
-      "A",
-      "u1",
-      4
-    ],
-    [
-      "sealed",
-      "B2",
-      2,
-      5
-    ],
-    [
-      "recall",
-      "X",
-      6
-    ],
-    [
-      "loan",
+      12,
+      "scan",
       "B",
-      "u2",
-      6
+      "E2",
+      "K"
     ],
     [
-      "seen",
-      "7",
-      1,
-      2
+      14,
+      "disconnect",
+      "south"
     ],
     [
-      "return",
+      15,
+      "recall",
+      "X"
+    ],
+    [
+      16,
+      "present",
+      "return-1",
+      "c7",
+      "K"
+    ],
+    [
+      17,
+      "present",
+      "return-2",
+      "c8",
+      "J"
+    ],
+    [
+      20,
+      "reconnect",
+      "south"
+    ],
+    [
+      22,
+      "removed",
       "A",
-      "u1",
-      8
+      "E1",
+      "slot-red",
+      "X"
     ]
   ],
   "control": {
-    "lateRemoval": [
-      "removed",
-      "B1",
-      "B",
-      5
+    "orderProof": {
+      "return": "return-1",
+      "order": "L1",
+      "holder": "W",
+      "card": "A",
+      "availableAt": 16
+    },
+    "independentCard": "B",
+    "secondReturnOrder": "L3",
+    "repeatedScan": [
+      "A",
+      "K"
     ],
-    "unidentified": [
-      "seen",
-      "7",
-      null,
-      6
+    "possibleHolder": [
+      "V",
+      "W"
+    ],
+    "secondReturnCandidates": [
+      "L3",
+      "L4"
     ]
   }
 }
